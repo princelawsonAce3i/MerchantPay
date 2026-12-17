@@ -18,6 +18,7 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:0.0.0.0}
   error:
     include-stacktrace: never
 
@@ -33,7 +34,7 @@ merchantpay:
     # Aucun secret par défaut : fourni par l'environnement (voir application-dev.yml pour le poste de dev).
     jwt-secret: ${MERCHANTPAY_JWT_SECRET:}
     jwt-ttl-minutes: 30
-    cors-allowed-origins: ${MERCHANTPAY_CORS_ORIGINS:http://localhost:8080}
+    cors-allowed-origins: ${MERCHANTPAY_CORS_ORIGINS:http://localhost:8080,http://127.0.0.1:8080}
   payment:
     default-ttl-seconds: 600
     max-amount: 5000000

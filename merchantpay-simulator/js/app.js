@@ -3,6 +3,7 @@
  *
  * Toutes les données viennent du backend Spring Boot (/api/v1). Le PSP est SIMULÉ côté backend (/psp-sim) :
  * il ne reflète pas l'API PI-SPI réelle, dont la documentation reste à consulter.
+ * Accès iPhone : même réseau que le PC, ouvrir http://<IP-PC>:8080 dans Safari puis « Sur l'écran d'accueil ».
  *
  * Architecture : un store unique (state) + update() qui planifie un rendu ; les écrans sont des fonctions
  * pures qui renvoient du HTML ; les actions passent par des attributs data-action (délégation d'événements).

@@ -33,7 +33,10 @@ Avec PostgreSQL : `--spring.profiles.active=dev,postgres` et les variables `MERC
 | `MERCHANTPAY_PSP_WEBHOOK_SECRET` | Clé HMAC des notifications du PSP simulé | oui (mode simulé) |
 | `MERCHANTPAY_ADMIN_EMAIL` / `MERCHANTPAY_ADMIN_PASSWORD` | Compte admin initial | non |
 | `MERCHANTPAY_DB_URL` / `_USER` / `_PASSWORD` | PostgreSQL | oui |
-| `MERCHANTPAY_PUBLIC_BASE_URL` | URL publique encodée dans les QR | oui |
+| `MERCHANTPAY_PUBLIC_BASE_URL` | URL publique encodée dans les QR (IP du PC pour iPhone/PWA) | oui |
+| `MERCHANTPAY_CORS_ORIGINS` | Origines autorisées, séparées par des virgules | oui si accès réseau |
+| `SERVER_ADDRESS` / `SERVER_PORT` | Interface et port d'écoute (`0.0.0.0:8080` pour iPhone) | non |
+| `PISPI_TOKEN_URL` / `PISPI_API_BASE_URL` / `PISPI_CLIENT_ID` / `PISPI_CLIENT_SECRET` / `PISPI_API_KEY` | Contrôle de connexion au sandbox PI-SPI (lecture seule) | non |
 
 ## Organisation du code
 

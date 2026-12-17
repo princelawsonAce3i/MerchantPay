@@ -70,7 +70,16 @@ input, select { font: inherit; }
   gap: 24px; padding: 24px; align-items: start; max-width: 1500px; margin: 0 auto;
 }
 @media (max-width: 1280px) { .stage { grid-template-columns: 1fr 1fr; } .backstage { grid-column: 1 / -1; } }
-@media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; padding: 12px; gap: 14px; }
+  .topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .topbar nav { margin-left: 0; order: 3; width: 100%; }
+  .topbar nav button { flex: 1; }
+  .topbar .spacer { display: none; }
+  .topbar .sim-badge { font-size: 11px; }
+  .phone { max-width: none; height: min(780px, calc(100vh - 150px)); border-width: 6px; border-radius: 26px; }
+  .backstage { grid-column: auto; }
+}
 
 .device-label {
   display: flex; align-items: center; gap: 8px; margin: 0 0 10px 6px;
