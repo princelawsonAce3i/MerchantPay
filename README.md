@@ -3,7 +3,7 @@
 Plateforme d'encaissement marchand par QR Code, de facturation et de gestion commerciale pour les commerçants au Togo.
 
 > **État :** POC en cours. Le parcours d'encaissement fonctionne de bout en bout avec un **PSP simulé**.
-> Le sandbox PI-SPI (BCEAO) est accessible en **lecture seule** : le backend obtient un jeton OAuth2 et expose un contrôle de connexion (`GET /api/v1/admin/pispi/status`). L'intégration des paiements PI-SPI (écritures/webhooks) n'est pas encore implémentée ; voir [docs/06-pispi-sandbox-connexion.md](docs/06-pispi-sandbox-connexion.md).
+> Le sandbox PI-SPI (BCEAO) est accessible en **lecture seule** : le backend obtient un jeton OAuth2 et expose un contrôle de connexion (`GET /api/v1/admin/pispi/status`). Test pratique : [docs/08-test-connexion-pispi.md](docs/08-test-connexion-pispi.md). L'intégration des paiements PI-SPI (écritures/webhooks) n'est pas encore implémentée ; voir [docs/06-pispi-sandbox-connexion.md](docs/06-pispi-sandbox-connexion.md).
 
 ## iPhone / PWA
 
