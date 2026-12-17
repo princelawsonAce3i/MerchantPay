@@ -1,0 +1,25 @@
+# Profil DEV : poste local, base H2 (mode PostgreSQL) en fichier, PSP simulé.
+# Les valeurs ci-dessous sont des valeurs de TEST sans valeur réelle. Ne jamais les réutiliser ailleurs.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/merchantpay-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  web:
+    resources:
+      # Le simulateur web est servi directement par le backend (même origine, pas de CORS).
+      static-locations: file:../merchantpay-simulator/,classpath:/static/
+
+merchantpay:
+  security:
+    jwt-secret: ${MERCHANTPAY_JWT_SECRET:dev-only-jwt-secret-change-me-0123456789abcdef}
+  psp:
+    simulated:
+      webhook-secret: ${MERCHANTPAY_PSP_WEBHOOK_SECRET:dev-only-psp-webhook-secret-0123456789}
+  admin:
+    email: ${MERCHANTPAY_ADMIN_EMAIL:admin@merchantpay.local}
+    password: ${MERCHANTPAY_ADMIN_PASSWORD:Admin@Demo2026}
+  demo:
+    seed: true
+    email: demo@merchantpay.local
+    password: Demo@2026

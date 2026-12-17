@@ -1,0 +1,12 @@
+# Profil SANDBOX : réservé à l'intégration PI-SPI.
+# L'adaptateur PI-SPI n'est PAS encore implémenté : la documentation officielle n'a pas pu être lue
+# (voir docs/00-audit-environnement.md). Ce profil refuse donc de démarrer avec un PSP réel.
+spring:
+  datasource:
+    url: ${MERCHANTPAY_DB_URL}
+    username: ${MERCHANTPAY_DB_USER}
+    password: ${MERCHANTPAY_DB_PASSWORD}
+
+merchantpay:
+  psp:
+    provider: PISPI

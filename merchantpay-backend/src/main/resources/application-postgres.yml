@@ -1,0 +1,7 @@
+# Profil POSTGRES : à combiner avec dev (ex. --spring.profiles.active=dev,postgres)
+# Identifiants fournis exclusivement par variables d'environnement.
+spring:
+  datasource:
+    url: ${MERCHANTPAY_DB_URL:jdbc:postgresql://localhost:5432/merchantpay}
+    username: ${MERCHANTPAY_DB_USER}
+    password: ${MERCHANTPAY_DB_PASSWORD}

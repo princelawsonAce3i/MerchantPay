@@ -1,0 +1,20 @@
+# Profil de test : base H2 en mémoire, valeurs de test sans valeur réelle, webhooks synchrones.
+spring:
+  datasource:
+    url: jdbc:h2:mem:merchantpay-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+merchantpay:
+  security:
+    jwt-secret: test-only-jwt-secret-0123456789abcdef-xyz
+  payment:
+    expiration-job-interval-ms: 3600000
+  psp:
+    simulated:
+      webhook-secret: test-only-psp-webhook-secret-0123456789
+      async-webhook: false
+      webhook-delay-ms: 0
+  admin:
+    email: admin@test.local
+    password: Admin@Test2026

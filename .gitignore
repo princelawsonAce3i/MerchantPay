@@ -1,0 +1,7 @@
+target/
+merchantpay-backend/data/
+*.log
+.env
+infrastructure/.env
+.idea/
+.vscode/

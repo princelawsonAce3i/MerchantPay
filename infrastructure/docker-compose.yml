@@ -1,0 +1,42 @@
+# MerchantPay - environnement local conteneurisé.
+# ⚠️ Préparé mais NON TESTÉ : Docker n'est pas installé sur le poste de développement.
+# Usage : copier .env.example en .env, renseigner les valeurs, puis `docker compose up --build`.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: merchantpay
+      POSTGRES_USER: ${MERCHANTPAY_DB_USER}
+      POSTGRES_PASSWORD: ${MERCHANTPAY_DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MERCHANTPAY_DB_USER} -d merchantpay"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../merchantpay-backend
+      dockerfile: ../infrastructure/backend.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,postgres
+      MERCHANTPAY_DB_URL: jdbc:postgresql://postgres:5432/merchantpay
+      MERCHANTPAY_DB_USER: ${MERCHANTPAY_DB_USER}
+      MERCHANTPAY_DB_PASSWORD: ${MERCHANTPAY_DB_PASSWORD}
+      MERCHANTPAY_JWT_SECRET: ${MERCHANTPAY_JWT_SECRET}
+      MERCHANTPAY_PSP_WEBHOOK_SECRET: ${MERCHANTPAY_PSP_WEBHOOK_SECRET}
+      MERCHANTPAY_ADMIN_EMAIL: ${MERCHANTPAY_ADMIN_EMAIL}
+      MERCHANTPAY_ADMIN_PASSWORD: ${MERCHANTPAY_ADMIN_PASSWORD}
+    volumes:
+      - ../merchantpay-simulator:/merchantpay-simulator:ro
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
